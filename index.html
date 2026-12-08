@@ -33,7 +33,8 @@ a{color:inherit}
 /* ---------- HEADER ---------- */
 .hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
 .hero__grid{display:grid;grid-template-columns:132px 1fr;gap:34px;align-items:center}
-.photo{width:132px;height:165px;overflow:hidden;border:1px solid var(--line-2);background:#f3f3f1;display:flex;align-items:center;justify-content:center}
+.photo{width:148px;height:185px;padding:7px;background:#fff;border:1px solid var(--line-2);border-radius:3px;box-shadow:0 2px 10px rgba(0,0,0,.12),inset 0 0 0 1px #ededea;display:flex;align-items:center;justify-content:center}
+.photo__inner{width:100%;height:100%;overflow:hidden;border:1px solid var(--line-2);background:#f3f3f1;display:flex;align-items:center;justify-content:center}
 .photo img{width:100%;height:100%;object-fit:cover;display:block}
 .photo__ph{font-family:var(--serif);font-size:40px;font-weight:600;color:var(--accent);letter-spacing:1px}
 .eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
@@ -109,6 +110,11 @@ a.slot__name:hover{color:var(--accent);text-decoration:underline}
 .slot__st{font-family:var(--mono);font-size:9px;letter-spacing:.5px;text-transform:uppercase;padding:3px 8px;flex-shrink:0;color:var(--ok2);border:1px solid #bcdcc4}
 .slot.is-empty .slot__name{color:var(--faint)}
 .slot.is-empty .slot__st{color:var(--faint);border-color:var(--line-2)}
+.tasks{border:1px solid var(--line);border-left:3px solid var(--accent);padding:18px 22px;margin:28px 0 8px}
+.tasks h2{font-family:var(--serif);font-size:20px;font-weight:600;margin-bottom:10px}
+.tasks ol{padding-left:20px;font-size:14px;color:var(--muted)}
+.tasks li{margin:6px 0}
+.tasks b{color:var(--ink)}
 .note{border:1px solid var(--line);border-left:3px solid var(--accent);background:#fafafb;padding:12px 16px;font-size:13px;color:var(--muted);margin-bottom:20px;font-family:var(--mono);line-height:1.6}
 
 /* ---------- CONTACTS ---------- */
@@ -153,7 +159,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:26px 0 50px;disp
   <div class="wrap">
     <div class="hero__grid">
       <!-- Фото: покладіть файл foto.jpg поруч з index.html — він підставиться автоматично -->
-      <div class="photo"><img src="foto.jpg" alt="Кондратюк Максим Віталійович" onerror="this.remove();document.querySelector('.photo').insertAdjacentHTML('beforeend','<span class=photo__ph>КМ</span>')"></div>
+      <div class="photo"><div class="photo__inner"><img src="foto.jpg" alt="Кондратюк Максим Віталійович" onerror="this.remove();document.querySelector('.photo__inner').insertAdjacentHTML('beforeend','<span class=photo__ph>КМ</span>')"></div></div>
       <div>
         <div class="eyebrow">Портфоліо сертифікатів · ХНУВС</div>
         <h1>Кондратюк Максим Віталійович</h1>
@@ -188,6 +194,13 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:26px 0 50px;disp
   <section class="panel" id="sem5">
     <nav class="nav"><div class="wrap"><div class="nav__inner" id="nav"></div></div></nav>
     <main class="wrap">
+      <div class="tasks reveal">
+        <h2>Завдання 5-го семестру</h2>
+        <ol>
+          <li><b>Сертифікати.</b> Пройти безкоштовні курси з отриманням сертифіката на Cisco Networking Academy та курси 1–6 HTB Academy. Звіт — посилання на сайт-портфоліо із сертифікатами (бейджами) пройдених курсів.</li>
+          <li><b>Hack The Box.</b> Пройти 10 активних машин і розв'язати 10 активних Challenges з категорій Pwn / GamePwn / Misc. Виконання є обов'язковою умовою допуску до заліку. Звіт — URL сайту-портфоліо з бейджами виконаних завдань.</li>
+        </ol>
+      </div>
       <div class="tools"><div class="search"><input type="text" id="q" placeholder="Пошук за назвою сертифіката…" autocomplete="off"></div><div class="found" id="found"></div></div>
       <div id="sections"></div>
     </main>
@@ -211,7 +224,7 @@ footer{margin-top:60px;border-top:1px solid var(--line);padding:26px 0 50px;disp
    Платформа без жодного сертифіката показується як «Сертифікати ще не додано».
    ===================================================================== */
 const DATA = [
-  {id:"cisco", short:"Cisco", title:"Cisco Networking Academy", desc:"Мережі, Packet Tracer, IoT, етичний хакінг та захист мереж", items:[
+  {id:"cisco", short:"Cisco", title:"Cisco Networking Academy", desc:"Безкоштовні курси з отриманням сертифіката: мережі, Packet Tracer, IoT, кібербезпека, етичний хакінг", items:[
     {n:"Computer Hardware Basics", have:true, url:"https://www.netacad.com/certificates/?issuanceId=cb4796c2-07da-4f81-9a82-bb9754673afe"},
     {n:"Operating Systems Basics", have:true, url:"https://www.netacad.com/certificates/?issuanceId=19295475-ada0-4051-8c3c-c47ef1f0bb08"},
     {n:"Основи мереж", have:true, url:"https://www.netacad.com/certificates/?issuanceId=2375d5d1-bf05-4a4a-bcf3-8468e71034b8"},
@@ -228,26 +241,20 @@ const DATA = [
     {n:"Управління загрозами у кібербезпеці", have:true, url:"https://www.netacad.com/certificates/?issuanceId=5e079262-a405-45fd-b3a1-7cc5d2beff15"},
     {n:"Безпека кінцевих вузлів", have:true, url:"https://www.netacad.com/certificates/?issuanceId=0ded791b-73a6-4a6a-af6d-233793ab4a34"},
   ]},
-  {id:"htb-academy", short:"HTB Academy", title:"Hack The Box Academy", desc:"Завершені практичні модулі — кожен підтверджено іменним бейджем Academy", items:[
+  {id:"htb-academy", short:"HTB Academy", title:"Hack The Box Academy", desc:"Курси 1–6 HTB Academy — кожен підтверджено іменним бейджем Academy", items:[
     {n:"Introduction to Academy — Вступ до Academy", have:true, url:"https://academy.hackthebox.com/achievement/3042562/15"},
     {n:"Setting Up — Налаштування", have:true, url:"https://academy.hackthebox.com/achievement/3042562/87"},
     {n:"Linux Fundamentals — Основи Linux", have:true, url:"https://academy.hackthebox.com/achievement/3042562/18"},
     {n:"Windows Fundamentals — Основи Windows", have:true, url:"https://academy.hackthebox.com/achievement/3042562/49"},
     {n:"MacOS Fundamentals — Основи MacOS", have:true, url:"https://academy.hackthebox.com/achievement/3042562/157"},
     {n:"Intro to Network Traffic Analysis — Аналіз мережевого трафіку", have:true, url:"https://academy.hackthebox.com/achievement/3042562/81"},
-  ]},
-  {id:"thm", short:"TryHackMe", title:"TryHackMe", desc:"Практичні кімнати та навчальні шляхи", items:[
-  ]},
-  {id:"ecc", short:"EC-Council", title:"EC-Council", desc:"Короткі курси з кібербезпеки, пентесту та інфраструктури", items:[
-  ]},
-  {id:"ibm", short:"IBM", title:"IBM SkillsBuild", desc:"Базові курси з кібербезпеки та сучасних технологій (цифрові значки Credly)", items:[
   ]}
 ];
 
 /* Hack The Box — нік maks0010. Додайте посилання на бейджі:
    {n:"Назва машини", url:"https://labs.hackthebox.com/achievement/machine/ID/NNN"} */
 const HTB_NICK = "maks0010";
-const HTB_PROFILE = "https://app.hackthebox.com/search?q=maks0010"; // замініть на пряме посилання на профіль
+const HTB_PROFILE = "https://app.hackthebox.com/users/4327948";
 const HTB_MACHINES = [
   {n:"Enigma", url:"https://labs.hackthebox.com/achievement/machine/4327948/915"},
   {n:"Connected", url:"https://labs.hackthebox.com/achievement/machine/4327948/906"},
@@ -261,6 +268,17 @@ const HTB_MACHINES = [
   {n:"Touch", url:"https://labs.hackthebox.com/achievement/machine/4327948/987"}
 ];
 const HTB_CHALLENGES = [
+  {n:"TreeCrypt", url:"https://labs.hackthebox.com/achievement/challenge/4327948/1963"},
+  {n:"SpookyPass", url:"https://labs.hackthebox.com/achievement/challenge/4327948/806"},
+  {n:"Scrambled Script", url:"https://labs.hackthebox.com/achievement/challenge/4327948/923"},
+  {n:"The Last Dance", url:"https://labs.hackthebox.com/achievement/challenge/4327948/389"},
+  {n:"SimpleEncryptor", url:"https://labs.hackthebox.com/achievement/challenge/4327948/366"},
+  {n:"Behind the Scenes", url:"https://labs.hackthebox.com/achievement/challenge/4327948/301"},
+  {n:"Secret Message", url:"https://labs.hackthebox.com/achievement/challenge/4327948/228"},
+  {n:"Baby Time Capsule", url:"https://labs.hackthebox.com/achievement/challenge/4327948/365"},
+  {n:"Lucky Dice", url:"https://labs.hackthebox.com/achievement/challenge/4327948/1851"},
+  {n:"Challenge", url:"https://labs.hackthebox.com/achievement/challenge/4327948/1293"},
+  {n:"Challenge", url:"https://labs.hackthebox.com/achievement/challenge/4327948/1180"},
 ];
 /* ===================================================================== */
 
@@ -290,7 +308,7 @@ const slots=list=>Array.from({length:Math.max(10,list.length)},(_,i)=>{
   return `<div class="slot is-empty"><span class="slot__n">${pad(i+1)}</span><span class="slot__name">—</span><span class="slot__st">очікується</span></div>`;
 }).join('');
 navHtml+=`<a href="#htb" data-t="htb">Hack The Box</a>`;
-html+=`<section class="sec reveal" id="htb" data-sec><div class="sec__head"><span class="sec__num">${pad(DATA.length+1)}</span><h2>Hack The Box</h2><a class="sec__count" href="${esc(HTB_PROFILE)}" target="_blank" rel="noopener">профіль · ${esc(HTB_NICK)}</a></div><p class="sec__desc">10 активних машин та 10 розв'язаних challenges (нік ${esc(HTB_NICK)}). Умова допуску до заліку.</p><div class="note">Бейджі підтверджуються прямими посиланнями на публічний профіль HTB.</div><div class="htb-split"><div class="htb-col"><h3>Машини <span>${HTB_MACHINES.length} / 10</span></h3>${slots(HTB_MACHINES)}</div><div class="htb-col"><h3>Challenges <span>${HTB_CHALLENGES.length} / 10</span></h3>${slots(HTB_CHALLENGES)}</div></div></section>`;
+html+=`<section class="sec reveal" id="htb" data-sec><div class="sec__head"><span class="sec__num">${pad(DATA.length+1)}</span><h2>Hack The Box</h2><a class="sec__count" href="${esc(HTB_PROFILE)}" target="_blank" rel="noopener">профіль · ${esc(HTB_NICK)}</a></div><p class="sec__desc">10 активних машин та 10 активних Challenges з категорій Pwn / GamePwn / Misc (нік ${esc(HTB_NICK)}). Обов'язкова умова допуску до заліку.</p><div class="note">Бейджі підтверджуються прямими посиланнями на публічний профіль HTB.</div><div class="htb-split"><div class="htb-col"><h3>Машини <span>${HTB_MACHINES.length} / 10</span></h3>${slots(HTB_MACHINES)}</div><div class="htb-col"><h3>Challenges <span>${HTB_CHALLENGES.length} / 10</span></h3>${slots(HTB_CHALLENGES)}</div></div></section>`;
 
 /* Контакти */
 navHtml+=`<a href="#contacts" data-t="contacts">Контакти</a>`;
